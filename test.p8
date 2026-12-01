@@ -2,7 +2,7 @@ pico-8 cartridge // http://www.pico-8.com
 version 43
 __lua__
 function _init()
-	version="0.3.1"
+	version="0.3.2"
 	screen = "introanim"
 	--screen="initial"
 	initial_lifes=9
@@ -343,14 +343,15 @@ function drawenemymove()
 end
 
 function drawenemyinfo(damage)
- spr(35,0,0)
- local enemy_live_x=9
- if(enemylife>9) then
-	 enemy_live_x=6
-	 end
- print(" "..enemylife,enemy_live_x,1)
- spr(52,0,8)
- print("-"..damage,9,9)
+-- spr(35,0,0)
+-- local enemy_live_x=9
+-- if(enemylife>9) then
+--	 enemy_live_x=6
+--	 end
+-- print(" "..enemylife,enemy_live_x,1)
+ print("hit",3,1)
+ spr(52,1,7)
+ print("-"..damage,10,8)
 end
 
 function drawenemydebuffs()
@@ -569,7 +570,7 @@ if(timer!=nil) then
 sspr(0,96,32,32,35,intro_y,64,64)
 
 if(intro_y>14) then
-		print("welcome to",20,80)
+		print("welcome to",20,80,7)
 		print("scissors cards",20,92)
 		print("a rock and paper game",20,104)
 		print("please press "..button_accept_s.." button",20,116)
