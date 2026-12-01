@@ -70,6 +70,7 @@ function _update()
 		end
 	if not btn(button_accept) and screen=="introanim" and introanim_button_release==false then
 	 introanim_button_release=true
+	 sfx(-1)
 	 music(0)
 	 add(animations,{timer=30,name="intro"})
 		screen="menu"
@@ -349,9 +350,9 @@ function drawenemyinfo(damage)
 --	 enemy_live_x=6
 --	 end
 -- print(" "..enemylife,enemy_live_x,1)
- print("hit",3,1)
+ print("hit",3,1,0)
  spr(52,1,7)
- print("-"..damage,10,8)
+ print("-"..damage,10,8,0)
 end
 
 function drawenemydebuffs()
@@ -1116,25 +1117,7 @@ enemies = {
 		debuffs_probs={75,30,15},
 		_map=1,
 		text=dialogs[1]
---		debuffs={5},
---		debuffs_probs={100}
 		},
---	[2] = {
---		mask=32,
---		face=32,
---		force=2,
---		debuffs={1,2,3,4,5,6},
---		debuffs_probs={50,25,50,25,75,75},
---		_map=2
---	},
---	[3] = {
---		mask=64,
---		face=64,
---		force=3,
---		debuffs={2,3,4,5,6},
---		debuffs_probs={75,75,25,25,50},
---		_map=3
---	}
 	[2] = {
 		mask=0,
 		face=32,
