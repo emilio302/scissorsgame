@@ -1297,11 +1297,11 @@ if(skip_enemy_dialog==false and timer==nil) then
  add(animations,{timer=#text,name="dialogtext"})	
 	end
 if(not skip_enemy_dialog) then
- print("❎ skip",1,123,7)
+ print("🅾️ skip",1,123,7)
  end
 if(skip_enemy_dialog) then
 	removeanim("dialogtext")
- print("❎ play",1,123,7)
+ print("🅾️ play",1,123,7)
  end
 if(timer==1) then
 	skip_enemy_dialog=true
@@ -1334,7 +1334,7 @@ if intro_step=="text" then
 if(intro_step!="text") then
  map(48,0,0,0,16,16)
  end
-print("❎ skip",1,123,7)
+print("🅾️ skip",1,123,7)
 local walking_timer=getanimtimer("walking")
 local abducting_timer=getanimtimer("abducting")
 local goout_timer=getanimtimer("goout")
