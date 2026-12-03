@@ -2,7 +2,7 @@ pico-8 cartridge // http://www.pico-8.com
 version 43
 __lua__
 function _init()
-	version="0.3.2"
+	version="0.4.0"
 	screen = "introanim"
 	--screen="initial"
 	initial_lifes=9
