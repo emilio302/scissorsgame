@@ -867,15 +867,40 @@ end
 function get3randompowerup()
  local local_powerups={}
  local to_return = {}
+ local local_powerups_probs = {}
+ local powerup=1
  
  for i=1,#powerups do
   add(local_powerups,i)
+  add(local_powerups_probs,powerups_probs[i])
  end
- 
+ -- no more than 2 extra power allowed
+ if(extra_power>1) then
+  local_powerups_probs[4] = 0
+ end
+
  for i=1,3 do
-  local powerup=flr(rnd(#local_powerups))+1
+  local local_probs = 0
+  local end_loop = false
+  --sum all probs to create a probability pool
+	 for y=1,#local_powerups_probs do
+	  	local_probs=local_probs+local_powerups_probs[y]
+	 end
+	 local powerup_prob=flr(rnd(local_probs))
+
+	 -- substract points until it reached 0 or below
+	 -- to take the random powerup
+	 for n=1,#local_powerups_probs do
+ 		powerup_prob=powerup_prob-local_powerups_probs[n]
+  	if(powerup_prob<0 and end_loop==false) then
+   	powerup=n
+   	end_loop=true
+  	end
+	 end
+	 
   add(to_return,local_powerups[powerup])
   deli(local_powerups,powerup)
+  deli(local_powerups_probs,powerup)
  end
  
  random_powerup_1=to_return[1]
@@ -1061,6 +1086,21 @@ powerups={
 "power",
 "bomb",
 "shield"
+}
+
+powerups_probs={
+--discard
+75,
+--lives
+100,
+--remove_debuff
+50,
+--power
+50,
+--bomb
+100,
+--shield
+100
 }
 
 powerups_texts={
@@ -1295,7 +1335,7 @@ local shipin_timer=getanimtimer("shipin")
 local left_timer=getanimtimer("left")
 local goout_timer=getanimtimer("goout")
 local jumping_timer=getanimtimer("jumping")
-printh("me ejecuto")
+
 --timers
 if jumping_timer==nil and win_anim_step=="jumping" then
  win_anim_step="text"
