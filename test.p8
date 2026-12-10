@@ -876,7 +876,7 @@ function get3randompowerup()
   add(local_powerups_probs,powerups_probs[i])
  end
  -- no more than 2 extra power allowed
- if(extra_power>1) then
+ if(extra_power>0) then
   local_powerups_probs[4] = 0
  end
 
