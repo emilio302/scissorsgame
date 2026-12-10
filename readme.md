@@ -1,4 +1,4 @@
-# Scissor card game
+# Scissors Cards
 
 ## A rock and paper game
 
