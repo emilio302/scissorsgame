@@ -441,12 +441,12 @@ end
 
 function showdiscardpile()
 	rectfill(30,25,100,110,0)
- print("dicard pile",40,30,7)
+ print("discards",48,30,7)
 	print("card   value",40,38,7)
 	local y=0
 	for c in all(discardpile) do
 		print(move[deck[c].move+1],40,50+(10*y),7)
-		print(deck[c].value,80,50+(10*y),7)
+		print(deck[c].value+extra_power,80,50+(10*y),7)
 		y=y+1
 	end
 end
