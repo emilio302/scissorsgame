@@ -8,7 +8,7 @@ This is a game for PICO-8 developed by Emilio Moreno Molina
 
 [Releases](https://github.com/emilio302/scissorsgame/releases)
 
-> Releases includes bin for Windows/Mac/Linux/Raspi and the png cardtridge
+> Releases includes bin for Windows/Mac/Linux/Raspi and the png cartridge
 
 ## Tutorial
 
