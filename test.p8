@@ -886,6 +886,10 @@ function get3randompowerup()
  if(extra_power>0) then
   local_powerups_probs[4] = 0
  end
+ -- no extra power in first boss
+ if current_enemy<4 then
+  local_powerups_probs[4] = 0
+ end
 
  for i=1,3 do
   local local_probs = 0
@@ -1104,7 +1108,7 @@ powerups_probs={
 --remove_debuff
 50,
 --power
-50,
+30,
 --bomb
 100,
 --shield
