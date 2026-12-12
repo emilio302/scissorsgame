@@ -188,7 +188,7 @@ function drawhand(hand,x,y)
 			drawcard(deck[hand[3]],x_3,90)
 		end
 	if cardinhandselected == 4 and position==user_positions[2] then
-		print("\#0"..#deck_todraw.." left",95,82,7)
+		print("\#0"..#deck_todraw.." left",95,95,7)
 		end
 	if cardinhandselected==0 and position==user_positions[2] then
   spr(36,14,106)
@@ -250,14 +250,16 @@ map(0,0,0,0,16,16)
 end
 
 function drawlife(life)
-	spr(8,110,60,2,2)
-	print(life,116,66,0)
+ local local_x=110
+ local local_y=69
+	spr(8,local_x,local_y,2,2)
+	print(life,local_x+6,local_y+6,0)
 	--shield if immune
 	if(immune==true) then
-		spr(149,119,70)
+		spr(149,local_x+9,local_y+10)
 		end
 	--drawing losing lives
-	drawlosinglive()
+	drawlosinglive(local_x,local_y)
 end
 
 function drawcard(card,x,y)
@@ -350,9 +352,13 @@ function drawenemyinfo(damage)
 --	 enemy_live_x=6
 --	 end
 -- print(" "..enemylife,enemy_live_x,1)
- print("hit",3,1,0)
- spr(52,1,7)
- print("-"..damage,10,8,0)
+ local localx=6
+ local local_y=59
+ rect(localx-2,local_y-1,localx+14,local_y+18,0)
+ rectfill(localx-1,local_y,localx+13,local_y+17,6)
+ print("hit",localx+1,local_y+1,0)
+ spr(52,localx,local_y+9)
+ print(damage,localx+10,local_y+10,0)
 end
 
 function drawenemydebuffs()
@@ -371,6 +377,7 @@ function drawenemydebuffs()
 end
 
 function drawenemylife()
+ print(enemies[current_enemy].name..":",5,6,0)
  local timer=getanimtimer("enemylosinglives")
  if(timer!=nil) then
   pal(8,1)
@@ -451,22 +458,22 @@ function showdiscardpile()
 	end
 end
 
-function drawlosinglive()
+function drawlosinglive(x,y)
 	 local timer=getanimtimer("losinglives")
 	 if(timer!=nil) then
 	  if(timer<16 and timer > 12) then
 			 cls(8)
 			 return
 			 end
-			local local_y = 75 - (timer)
-			if(local_y<75) then
-					spr(10,110,local_y,2,2)
+			local local_y = y+15 - (timer)
+			if(local_y<y+15) then
+					spr(10,x,local_y,2,2)
 					if(losing_lives_amount!=nil)then
 						print("-"..losing_lives_amount
-									,114,local_y+8)
+									,x+4,local_y+8)
 					else
 					 print("-"..enemies[current_enemy].force
-									,114,local_y+8)
+									,x+4,local_y+8)
 					end
 			end
 		end
@@ -738,7 +745,7 @@ function playcard()
 	elseif(won=="lose") then
 	 if(immune==true) then
 	  	immune=false
-	  	sfx(effects_sfx["shield"])
+	  	sfx(effects_sfx["user_shield"])
 	 else
 	 	lifes=lifes-enemies[current_enemy].force
 	 	losing_lives_amount=enemies[current_enemy].force
@@ -1138,7 +1145,7 @@ defuffs_texts={
 	"enemy can not lose lifes",
 --4
 "spines\n\n"..
-	"if you won\n"..
+	"if you win\n"..
 	"you will lose 1 live",
 --5
 "powerless\n\n"..
@@ -1152,6 +1159,7 @@ defuffs_texts={
 
 enemies = {
 	[1] = {
+	 name="al",
 		mask=0,
 		face=0,
 		force=1,
@@ -1161,6 +1169,7 @@ enemies = {
 		text=dialogs[1]
 		},
 	[2] = {
+	 name="al",
 		mask=0,
 		face=32,
 		force=2,
@@ -1170,6 +1179,7 @@ enemies = {
 		text=dialogs[2]
 	},
 	[3] = {
+	 name="al",
 		mask=0,
 		face=64,
 		force=3,
@@ -1179,6 +1189,7 @@ enemies = {
 		text=dialogs[3]
 	},
 	[4] = {
+	 name="bo",
 		mask=32,
 		face=0,
 		force=3,
@@ -1188,6 +1199,7 @@ enemies = {
 		text=dialogs[4]
 	},
 	[5] = {
+	 name="bo",
 		mask=32,
 		face=32,
 		force=3,
@@ -1197,6 +1209,7 @@ enemies = {
 		text=dialogs[5]
 	},
 	[6] = {
+	 name="bo",
 		mask=32,
 		face=64,
 		force=5,
@@ -1206,6 +1219,7 @@ enemies = {
 		text=dialogs[6]
 	},
 	[7] = {
+	 name="ed",
 		mask=64,
 		face=0,
 		force=5,
@@ -1215,6 +1229,7 @@ enemies = {
 		text=dialogs[7]
 	},
 	[8] = {
+	 name="ed",
 		mask=64,
 		face=32,
 		force=5,
@@ -1224,6 +1239,7 @@ enemies = {
 		text=dialogs[8]
 	},
 	[9] = {
+	 name="ed",
 		mask=64,
 		face=64,
 		force=9,
@@ -1244,8 +1260,8 @@ powerups_sprites={144,145,146,147,148,149}
 --sfx
 effects_sfx={
 card_move=0,
-lose_lifes=1,
-enemy_damage=2,
+lose_lifes=2,
+enemy_damage=1,
 not_allowed=3,
 dicard=4,
 shield=5,
@@ -1255,7 +1271,8 @@ walk=8,
 ship_in=9,
 ship_out=10,
 beam=11,
-jump=13
+jump=13,
+user_shield=14
 }
 
 init_text=
@@ -1864,7 +1881,7 @@ __sfx__
 00050000336202f6202c6202a6202862025620226201f6201c620196201662014620126201162010620106200f6200e6200e6200e6200f620116201462016620186201b6201e6202162025620296202d62032620
 0005000035750327502d750297502675023750207501d7501a7501875015750127501175011750107500f7500e7500e7500e7500e7500f75010750127501475016750197501c7502075024750297502f75034750
 000100000c1500e15013150171501b1501d1500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+010900000f1500d400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
 001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
