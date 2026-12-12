@@ -250,8 +250,9 @@ map(0,0,0,0,16,16)
 end
 
 function drawlife(life)
- local local_x=110
+ local local_x=111
  local local_y=69
+ rectfill(local_x+14,local_y+13,local_x+15,local_y+50,0)
 	spr(8,local_x,local_y,2,2)
 	print(life,local_x+6,local_y+6,0)
 	--shield if immune
@@ -352,8 +353,8 @@ function drawenemyinfo(damage)
 --	 enemy_live_x=6
 --	 end
 -- print(" "..enemylife,enemy_live_x,1)
- local localx=6
- local local_y=59
+ local localx=3
+ local local_y=2
  rect(localx-2,local_y-1,localx+14,local_y+18,0)
  rectfill(localx-1,local_y,localx+13,local_y+17,6)
  print("hit",localx+1,local_y+1,0)
