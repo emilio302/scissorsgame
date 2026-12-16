@@ -559,6 +559,7 @@ lifes=initial_lifes
 round_discards=initial_discards
 discards_remaining=initial_discards
 extra_power=0
+hand={}
 shuffledeck()
 getcard()
 getcard()
